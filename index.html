@@ -53,31 +53,4 @@ var E=document.querySelectorAll('.lab,main h2,main .lead,main h3,.head p,.hd p,#
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var O=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');O.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});E.forEach(function(e){if(e.closest('.hero')||e.parentElement.closest('.up'))return;if(e.getBoundingClientRect().top<innerHeight)return;e.classList.add('up');O.observe(e)})}
 var n=document.querySelector(".mn");n.addEventListener("click",function(e){if(e.target.tagName=="A")n.open=false});
 document.querySelector("form").addEventListener("submit",function(e){e.preventDefault();var f=new FormData(this),t="Olá, Enrique! Vim pelo site da Listo.\nNome: "+f.get("nome")+"\nLocal: "+f.get("local")+"\nCidade: "+f.get("cidade")+"\nInteresse: "+f.get("tipo")+(f.get("msg")?"\n"+f.get("msg"):"");var l=document.createElement("a");l.href="https://wa.me/5511945335531?text="+encodeURIComponent(t);l.target="_blank";l.rel="noopener";document.body.append(l);l.click();l.remove()});
-})();</script><script>(function(){
-var S='h1,h2,h3,p,li,summary,.card,.btn,.lnk,picture,.ct a,nav a,label,small,dl div,.vid,.logo,.msg,.lk',K='listo-ajustes-3',D={},on=false,cur=null,B=document.body;
-try{D=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-var st=document.createElement('style');st.textContent='.aj{font:600 15px/1.4 M,Arial,sans-serif}.aj button{font:inherit;border:0;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer;background:#d92d27;color:#fff}.aj button.g{background:#e6eaf5;color:#1a2450}#ajT{background:#ffd84d;text-align:center}#ajT button{background:none;color:#1a2450;width:100%;text-decoration:underline;border-radius:0}#ajB{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#1a2450;color:#fff;padding:12px 16px;display:none;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}#ajP{position:absolute;z-index:60;width:min(340px,calc(100vw - 24px));background:#fff;color:#1c2342;border-radius:16px;padding:16px;box-shadow:0 14px 50px #0007;display:none}#ajP q{display:block;font-weight:450;background:#fff6cf;border-radius:8px;padding:8px 10px;margin:6px 0 10px}#ajP textarea{font-size:16px;margin-bottom:10px}#ajP div{display:flex;gap:8px;flex-wrap:wrap}.ajon #ajB{display:flex}.ajon #ajT,.ajon .fl{display:none}.ajon{padding-bottom:130px}.ajon [data-aj]{cursor:pointer!important}.ajon [data-aj]:hover{outline:2px dashed #d92d27;outline-offset:3px}.ajon [data-aj].ajd{outline:3px solid #0b7a3b;outline-offset:3px}.ajon [data-aj].ajs{outline:3px solid #d92d27;outline-offset:3px}';document.head.append(st);
-function el(id,h){var e=document.createElement('div');e.id=id;e.className='aj';e.innerHTML=h;B.append(e);return e}
-var T=el('ajT','<button type="button">Clique aqui para solicitar um ajuste</button>');B.prepend(T);
-var P=el('ajP','<span>Você selecionou:</span><q></q><textarea aria-label="O que deve mudar?" placeholder="O que você quer mudar aqui?"></textarea><div><button data-a="s">Salvar</button><button class="g" data-a="r">Remover</button><button class="g" data-a="c">Fechar</button></div>');
-var R=el('ajB','<span></span><button data-a="e">Enviar ajustes</button><button class="g" data-a="v">Voltar para visualização</button>');
-var N=[].slice.call(document.querySelectorAll(S)).filter(function(e){return !e.closest('.aj,.mn')});
-N.forEach(function(e,i){e.dataset.aj=i+1});
-function txt(e){var i=e.querySelector('img');return e.matches('picture')?'Imagem: '+i.alt:e.matches('.lk')?'Demonstração do armário':e.matches('.logo')?'Logo':(e.innerText||e.textContent).trim().replace(/\s+/g,' ').slice(0,90)}
-function sec(e){var s=e.closest('section'),h=s&&s.querySelector('h1,h2');return h?h.textContent:e.closest('footer')?'Rodapé':'Topo'}
-function draw(){var n=Object.keys(D).length;N.forEach(function(e){e.classList.toggle('ajd',!!D[e.dataset.aj]);e.classList.toggle('ajs',e===cur)});R.firstChild.textContent=n?n+(n>1?' ajustes salvos':' ajuste salvo'):'Clique em qualquer texto ou imagem';try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
-function close(){cur=null;P.style.display='none';draw()}
-function mode(v){on=v;B.classList.toggle('ajon',v);document.querySelectorAll('#faq details').forEach(function(d){if(v)d.removeAttribute('name');else d.setAttribute('name','faq');d.open=v});close()}
-T.onclick=function(){mode(true)};
-function save(){var v=P.querySelector('textarea').value.trim(),i=cur.dataset.aj;if(v)D[i]={s:sec(cur),t:txt(cur),o:v};else delete D[i];close()}
-document.addEventListener('click',function(e){if(!on)return;
- if(e.target.closest('.aj')){var k=e.target.dataset.a;if(k=='s')save();if(k=='c')close();if(k=='r'){delete D[cur.dataset.aj];close()}
-  if(k=='v'){if(cur)save();mode(false)}
-  if(k=='e'){if(cur)save();var q=Object.keys(D);if(!q.length){R.firstChild.textContent='Salve pelo menos um ajuste antes de enviar';return}
-   var m='*Ajustes no site da Listo*\n'+q.map(function(i,n){var d=D[i];return '\n'+(n+1)+'. ['+d.s+']\nTrecho #'+i+': "'+d.t+'"\nPedido: '+d.o}).join('\n');
-   var l=document.createElement('a');l.href='https://wa.me/?text='+encodeURIComponent(m);l.target='_blank';l.rel='noopener';on=false;B.append(l);l.click();l.remove();on=true}
-  return}
- e.preventDefault();e.stopPropagation();var x=e.target.closest('[data-aj]');if(!x)return;if(cur&&P.querySelector('textarea').value.trim())save();cur=x;P.querySelector('q').textContent=txt(x);var d=D[x.dataset.aj],f=P.querySelector('textarea');f.value=d?d.o:'';P.style.display='block';
- var r=x.getBoundingClientRect(),y=r.bottom+10;if(y+P.offsetHeight>innerHeight-90)y=Math.max(80,innerHeight-90-P.offsetHeight);P.style.top=y+scrollY+'px';P.style.left=Math.max(12,Math.min(r.left,innerWidth-P.offsetWidth-12))+'px';draw();f.focus({preventScroll:true})},true);
-draw()})();
-</script></body></html>
+})();</script></body></html>
